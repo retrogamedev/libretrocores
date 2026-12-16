@@ -496,6 +496,9 @@ archive filename).
     zips (`model1io`, `m1comm`, `namco51`, `cchip`, `qsound`...). It first
     replaced the format 2 asset on `mame-v1.1`; v1.2 ships it from the
     start. (Format 2 had likewise replaced format 1 on `mame-v1.0`.)
+    Format 4 (2026-12-16) adds `g`, each set's maker / hardware family, for
+    the app's Help > Arcade Games list; it replaces the format 3 asset on
+    `mame-v1.2`, same core, every other field unchanged.
   - `mame-plugins.zip`: MAME's own Lua plugin files, taken unmodified from
     the `plugins/` directory of the same source tree: the `hiscore` plugin
     (`init.lua`, `plugin.json`, `sort_hiscore.lua` and `hiscore.dat`), the
