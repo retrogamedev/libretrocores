@@ -503,6 +503,10 @@ archive filename).
     MAME's `MACHINE_SUPPORTS_SAVE` (the app warns before save states there);
     it replaces the format 4 asset on `mame-v1.2`, same core, every other
     field unchanged.
+    Format 6 (2026-12-16) adds `d`, the device ROM sets each set's machine
+    uses (the app names missing ones when a game will not start); it
+    replaces the format 5 asset on `mame-v1.2`, same core, every other field
+    unchanged.
   - `mame-plugins.zip`: MAME's own Lua plugin files, taken unmodified from
     the `plugins/` directory of the same source tree: the `hiscore` plugin
     (`init.lua`, `plugin.json`, `sort_hiscore.lua` and `hiscore.dat`), the
