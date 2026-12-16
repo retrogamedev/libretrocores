@@ -499,6 +499,10 @@ archive filename).
     Format 4 (2026-12-16) adds `g`, each set's maker / hardware family, for
     the app's Help > Arcade Games list; it replaces the format 3 asset on
     `mame-v1.2`, same core, every other field unchanged.
+    Format 5 (2026-12-16) adds `ns`, true for sets whose driver does not set
+    MAME's `MACHINE_SUPPORTS_SAVE` (the app warns before save states there);
+    it replaces the format 4 asset on `mame-v1.2`, same core, every other
+    field unchanged.
   - `mame-plugins.zip`: MAME's own Lua plugin files, taken unmodified from
     the `plugins/` directory of the same source tree: the `hiscore` plugin
     (`init.lua`, `plugin.json`, `sort_hiscore.lua` and `hiscore.dat`), the
