@@ -565,6 +565,37 @@ archive filename).
   The explicit `android-arm64` goal and `ARCHITECTURE=` work around MAME's
   default goal appending the host compiler suffix on Apple Silicon.
 
+## Fuse (ZX Spectrum): `libfuse_libretro.so`
+
+- **Upstream:** https://github.com/libretro/fuse-libretro (libretro frontend
+  over the Fuse emulator and libspectrum, both carried in-tree under `fuse/`
+  and `libspectrum/`, with bundled `zlib/` and `bzip2/`).
+- **License:** GNU General Public License version 3 for the libretro port, see
+  [LICENSE-fuse.txt](LICENSE-fuse.txt). Fuse and libspectrum themselves are
+  GPL version 2 or later, so the combined binary is distributed under GPL v3.
+- **Source commit:** [`17dc553`](https://github.com/libretro/fuse-libretro/commit/17dc5532aa29448a764a922a1b99f57d5e308dde)
+  (`1/1/1-234-g17dc553`, master, 2026-12-02).
+- **Source archive:**
+  [source/libfuse_libretro-v1.0.tar.gz](source/libfuse_libretro-v1.0.tar.gz)
+  (exactly the files tracked at that commit).
+- **Local patches:** none.
+- **System ROMs:** the Sinclair and Amstrad Spectrum ROMs are compiled into
+  the core from the upstream tree. Amstrad, which owns the Spectrum ROM
+  copyrights, permits their distribution for use with emulators. No BIOS file
+  is needed.
+- **Reproduce the build** (from the extracted source root):
+  ```
+  ndk-build -C build/jni \
+            NDK_PROJECT_PATH=build \
+            APP_ABI=arm64-v8a \
+            APP_PLATFORM=android-24 \
+            APP_LDFLAGS="-Wl,-z,max-page-size=16384"
+  ```
+  (ndk-build strips for release automatically. Output `libretro.so` is renamed
+  to `libfuse_libretro.so`. `build/jni/Android.mk` copies
+  `src/config_fuse.h` and `src/config_libspectrum.h` into place at parse time.
+  NDK r27 was used.)
+
 ## Manifest schema (`manifest.json`)
 
 ```json

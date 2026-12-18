@@ -23,6 +23,7 @@ archive is republished under a new `-vN.N` filename matching that version.
 | `libares_md_libretro.so` | Sega Genesis / Mega Drive | ISC | [ares-emulator/ares](https://github.com/ares-emulator/ares) |
 | `libflycast_libretro.so` | Sega Dreamcast | GPL v2 | [flyinghead/flycast](https://github.com/flyinghead/flycast) |
 | `libstella_libretro.so` | Atari 2600 | GPL v2 | [stella-emu/stella](https://github.com/stella-emu/stella) |
+| `libfuse_libretro.so` | ZX Spectrum | GPL v3 | [libretro/fuse-libretro](https://github.com/libretro/fuse-libretro) |
 | `libmame_libretro.so` (Release asset, see below) | Arcade (curated MAME driver set) | GPL v2 + BSD-3 | [libretro/mame](https://github.com/libretro/mame) |
 
 All binaries are built for Android **arm64-v8a** (Meta Quest 3 / 3S / Pro). They
@@ -37,7 +38,8 @@ are not portable to other platforms.
 - `LICENSE-mgba.txt`, `LICENSE-fceumm.txt`, `LICENSE-vice.txt`,
   `LICENSE-gearsystem.txt`, `LICENSE-bsnes.txt`, `LICENSE-mupen64.txt`,
   `LICENSE-pcsx.txt`, `LICENSE-ares.txt`, `LICENSE-flycast.txt`,
-  `LICENSE-stella.txt`, `LICENSE-mame.txt` — full license text for each core.
+  `LICENSE-stella.txt`, `LICENSE-mame.txt`, `LICENSE-fuse.txt`: full license
+  text for each core.
 - `source/lib*_libretro-vN.N.tar.gz` — complete corresponding source for
   each binary at the commit it was built from. Where a core carries the
   project's build-time patches, they are pre-applied so the tarball is a

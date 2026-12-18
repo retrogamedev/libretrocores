@@ -136,6 +136,18 @@
       "licenseUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/LICENSE-mame.txt",
       "sha256": "85e4384e666e5bef9a798d33e0b6677fef964f7b11adff0d4b2530ff8dc4e979",
       "sizeBytes": 16684817
+    },
+    {
+      "id": "fuse",
+      "displayName": "Fuse",
+      "system": "zxs",
+      "fileName": "libfuse_libretro.so",
+      "version": "1.0",
+      "downloadUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/libfuse_libretro.so",
+      "sourceUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/source/libfuse_libretro-v1.0.tar.gz",
+      "licenseUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/LICENSE-fuse.txt",
+      "sha256": "d772d0dd5944ce939f91ba1d2473937943edf2ec2f782159ebec150538b725ba",
+      "sizeBytes": 1351192
     }
   ]
 }
