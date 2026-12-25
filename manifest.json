@@ -148,6 +148,21 @@
       "licenseUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/LICENSE-fuse.txt",
       "sha256": "d772d0dd5944ce939f91ba1d2473937943edf2ec2f782159ebec150538b725ba",
       "sizeBytes": 1351192
+    },
+    {
+      "id": "ppsspp",
+      "displayName": "PPSSPP",
+      "system": "psp",
+      "fileName": "libppsspp_libretro.so",
+      "version": "1.0",
+      "downloadUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/libppsspp_libretro.so.gz",
+      "compression": "gzip",
+      "dataUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/ppsspp-data.zip",
+      "dataSha256": "7ed60a03d9d358bffac4bdf0666e0c9cbc50c3cbc6ebd1a5c80492f3e753a01e",
+      "sourceUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/source/libppsspp_libretro-v1.0.tar.gz",
+      "licenseUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/LICENSE-ppsspp.txt",
+      "sha256": "7a4674f63ccc60a52c58e490e0ed626637fb8f23078510503b7ecf5d2b4f6c5b",
+      "sizeBytes": 8350386
     }
   ]
 }

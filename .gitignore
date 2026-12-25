@@ -5,5 +5,7 @@ libmame_libretro.so
 libmame_libretro.so.gz
 mame-sets.json
 mame-plugins.zip
+# PPSSPP: shipped as the .gz, the raw .so stays local
+libppsspp_libretro.so
 # Staging area for Release assets (make mame + packaging write here)
 releases/

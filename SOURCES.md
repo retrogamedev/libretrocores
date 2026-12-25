@@ -602,6 +602,47 @@ archive filename).
   `src/config_fuse.h` and `src/config_libspectrum.h` into place at parse time.
   NDK r27 was used.)
 
+## PPSSPP (PSP): `libppsspp_libretro.so`
+
+- **Upstream:** https://github.com/hrydgard/ppsspp (the libretro frontend is
+  in-tree under `libretro/`).
+- **License:** GNU General Public License version 2 or later, see
+  [LICENSE-ppsspp.txt](LICENSE-ppsspp.txt). The bundled FFmpeg subset is LGPL
+  version 2.1 or later (`ext/ffmpeg/COPYING.LGPLv2.1` in the source archive);
+  the other bundled libraries carry their own licenses in `ext/`.
+- **Source commit:** [`facf1f4`](https://github.com/hrydgard/ppsspp/commit/facf1f401c5fe1cf56c66463352c80ec1f2f7419)
+  (tag `v2.0.2`).
+- **Source archive:**
+  [source/libppsspp_libretro-v1.0.tar.gz](source/libppsspp_libretro-v1.0.tar.gz),
+  submodules included. Left out, as the core does not build from them:
+  `pspautotests`, `frametests` and `SDL`, plus the samples, tests and prebuilt
+  desktop libraries inside `ext/oboe`, `ext/glslang`, `ext/SPIRV-Cross`,
+  `ext/OpenXR-SDK` and `ext/vulkan`.
+- **Local patches:** one, **already applied in the source archive**, in
+  `Core/Util/PathUtil.cpp`: the firmware files PPSSPP unpacks from a game disc go
+  to its internal data folder instead of the memory stick folder, which holds the
+  player's saves.
+- **Data files:** `ppsspp-data.zip` holds the files the core reads at run time from
+  `<system>/PPSSPP`: per-game fixes and fonts, from upstream's `assets/`. No BIOS
+  and no Sony firmware file is included or needed. `ppge_atlas` (the lettering of
+  the save and message screens) is redrawn from Source Han Sans and Liberation
+  Sans, both under the SIL Open Font License; the script is in `rgdvr-atlas/` in
+  the source archive. Font credits and licenses are in `FONT-LICENSES.txt` in the
+  zip.
+- **Reproduce the build** (from the extracted source root):
+  ```
+  cmake -S . -B build \
+        -DCMAKE_TOOLCHAIN_FILE=<Android NDK toolchain.cmake> \
+        -DANDROID_ABI=arm64-v8a \
+        -DANDROID_PLATFORM=android-24 \
+        -DLIBRETRO=ON \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384"
+  cmake --build build -j --target ppsspp_libretro
+  llvm-strip --strip-unneeded build/ppsspp_libretro_android.so
+  ```
+  (Output is renamed to `libppsspp_libretro.so` and gzipped with `gzip -9 -n`.)
+
 ## Manifest schema (`manifest.json`)
 
 ```json
@@ -620,7 +661,9 @@ archive filename).
       "sha256":      "<lowercase hex sha256 of the downloaded file>",
       "sizeBytes":   <integer byte count of the downloaded file>,
       "compression": "<optional: \"gzip\" when downloadUrl serves the .so gzipped; sha256/sizeBytes then describe the .gz>",
-      "setListUrl":  "<optional: URL of the core's supported-set list (MAME: mame-sets.json), installed with the core>"
+      "setListUrl":  "<optional: URL of the core's supported-set list (MAME: mame-sets.json), installed with the core>",
+      "dataUrl":     "<optional: URL of a zip of data files the core reads (PPSSPP: ppsspp-data.zip), installed with the core>",
+      "dataSha256":  "<lowercase hex sha256 of that zip>"
     }
   ]
 }
