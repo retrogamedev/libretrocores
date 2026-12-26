@@ -227,6 +227,12 @@ archive filename).
      address 0. GLideN64 is the only renderer compiled into this build, so
      defaulting to it is both safe and correct.
 
+  6. `GLideN64/src/RDP.cpp`: accepts a texture rectangle whose two half commands
+     use the Fast3D numbers (0xB3 then 0xB2) while F3DEX microcode is running.
+     Mario Kart 64 sends that pair; the texture position was being read as the
+     step size, so the lap counter drew as a black box and the race timer did not
+     draw at all.
+
   A further inline change to `mupen64plus-video-paraLLEl/rdp.cpp` (a re-init
   teardown-order fix) remains in the source tree for completeness but is no
   longer compiled, since ParaLLEl-RDP is disabled by patch 4 above.
