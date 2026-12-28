@@ -41,6 +41,9 @@ are not portable to other platforms.
   `LICENSE-pcsx.txt`, `LICENSE-ares.txt`, `LICENSE-flycast.txt`,
   `LICENSE-stella.txt`, `LICENSE-mame.txt`, `LICENSE-fuse.txt`,
   `LICENSE-ppsspp.txt`: full license text for each core.
+- `LICENSE-rcheevos.txt`, `LICENSE-libchdr.txt`, `LICENSE-opus.txt`,
+  `LICENSE-zstd.txt`: license texts of the libraries built into the app itself
+  (not into these cores).
 - `ppsspp-data.zip`: the data files the PPSSPP core reads (per-game fixes and
   fonts), with the font licenses inside.
 - `source/lib*_libretro-vN.N.tar.gz` — complete corresponding source for
