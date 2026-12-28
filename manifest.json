@@ -1,5 +1,6 @@
 {
   "manifestVersion": 1,
+  "arcadeRoomVersion": "1.4",
   "cores": [
     {
       "id": "mgba",
