@@ -327,9 +327,9 @@ archive filename).
 - **License:** ISC — see [LICENSE-ares.txt](LICENSE-ares.txt). (That file also
   bundles the licenses of ares' vendored third-party libraries.)
 - **Source commit:** [`449b937`](https://github.com/ares-emulator/ares/commit/449b937)
-- **Version:** 1.2 (see change notes below).
+- **Version:** 1.3 (see change notes below).
 - **Source archive:**
-  [source/libares_md_libretro-v1.2.tar.gz](source/libares_md_libretro-v1.2.tar.gz)
+  [source/libares_md_libretro-v1.3.tar.gz](source/libares_md_libretro-v1.3.tar.gz)
 - **Local patches:** **already applied in the source archive.** The tarball is a
   buildable standalone snapshot matching the shipped binary. ares ships no
   libretro target of its own, so a thin libretro shim is bundled in-tree at
@@ -349,6 +349,8 @@ archive filename).
   port: `RETRO_DEVICE_JOYPAD` plugs ares' 3-button Control Pad,
   `RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_JOYPAD, 1)` its 6-button Fighting Pad.
 - **Change notes:**
+  - **1.3** - The shim hands out the 68000's work RAM (`RETRO_MEMORY_SYSTEM_RAM`), which
+    RetroAchievements needs. Same ares commit and patches as 1.1; only the shim changed.
   - **1.2** - 6-button pad support: the shim plugs ares' Fighting Pad (X, Y, Z,
     Mode) when the frontend asks for `SUBCLASS(JOYPAD, 1)`, and by default at load.
     Plain `RETRO_DEVICE_JOYPAD` keeps the 3-button pad, so older app builds behave

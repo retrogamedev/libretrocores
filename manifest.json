@@ -91,12 +91,12 @@
       "displayName": "ares (Mega Drive)",
       "system": "gen",
       "fileName": "libares_md_libretro.so",
-      "version": "1.2",
+      "version": "1.3",
       "downloadUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/libares_md_libretro.so",
-      "sourceUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/source/libares_md_libretro-v1.2.tar.gz",
+      "sourceUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/source/libares_md_libretro-v1.3.tar.gz",
       "licenseUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/LICENSE-ares.txt",
-      "sha256": "ec15b2b296e90f8e2ddfb24d84795c5de7af408d479f6efc9faeeae41e1a3ba8",
-      "sizeBytes": 4095808
+      "sha256": "0b01f0f141418afbb4296184640eb48a46734f05b4c3eed3e34306da03574fe8",
+      "sizeBytes": 4095920
     },
     {
       "id": "flycast",
