@@ -495,7 +495,7 @@ archive filename).
 - **Distribution:** this core is NOT stored in the repository. The binary is
   60 MB and would bloat git history on every rebuild, so the binary (gzipped),
   the supported-set list and the source archive are attached to the GitHub
-  Release tagged `mame-v1.2` (v1.0 and v1.1 were earlier releases);
+  Release tagged `mame-v1.3` (v1.0 to v1.2 were earlier releases);
   `manifest.json` points at those assets.
   - `libmame_libretro.so.gz` — the core, gzip-compressed. The manifest entry
     carries `"compression": "gzip"`; its `sha256` / `sizeBytes` describe the
@@ -533,12 +533,12 @@ archive filename).
     CC0; `json/init.lua` MIT (its `LICENSE` is included in the zip);
     `boot.lua` BSD-3-Clause; `hiscore.dat` carries no licence header and is
     distributed here exactly as it is in the MAME repository.
-  - `libmame_libretro-v1.2.tar.gz` — complete corresponding source, with the
+  - `libmame_libretro-v1.3.tar.gz`: complete corresponding source, with the
     local patches below applied.
-- **Source archive:** `libmame_libretro-v1.2.tar.gz` on the `mame-v1.2`
-  Release (the full `libretro/mame` tree at the commit above with the patches
-  below applied, minus `.git` and build output; ~216 MB). v1.1 shipped the
-  same tree with the first patch only; v1.0 the unmodified tree.
+- **Source archive:** `libmame_libretro-v1.3.tar.gz` on the `mame-v1.3`
+  Release (every file tracked at the commit above, with the patches below
+  applied; ~215 MB). The v1.2 archive carries the first two patches, v1.1
+  the first only, v1.0 none.
 - **Local patches:** applied at build time by
   `LibretroCores/tools/mame-patch.sh` in the app repo and present in the
   source archive (every change is marked `RGDVR`):
@@ -557,9 +557,14 @@ archive filename).
     libretro OSD defined it but never called it, so a game's layout always
     showed its first view (Virtua Racing: "Wide (16:9)" only). "auto"
     resolves to the same view as before; the app serves a name per game. (v1.2)
+  - PGM coin inputs, `src/mame/igs/pgm.cpp`: `PORT_IMPULSE(5)` on the four
+    coin inputs, so a press of any length reaches the game as one 5-frame
+    pulse. The games read a longer press as a jammed coin slot. (v1.3)
+  - Taito F3 volume, `src/mame/taito/taito_f3.cpp`: the sound board's two
+    speaker routes go from 1.0 to 6.0, as MAME mixes it very low. (v1.3)
 - **Curated driver set.** Not a full arcade build: the binary contains only
-  the drivers listed in `MAME_DRIVERS` in `LibretroCores/Makefile` (58 driver
-  source files from v1.2: v1.1 had 57, v1.0 43: Sega Model 1 (Virtua Racing, Star Wars Arcade, Wing War), Namco (incl. System 2, Pole Position), Nintendo (incl. Vs. System), Midway 8080, Bally Midway MCR,
+  the drivers listed in `MAME_DRIVERS` in `LibretroCores/Makefile` (68 driver
+  source files from v1.3; v1.2 had 58, v1.1 57, v1.0 43. v1.3 added IGS PGM, Taito F3, Midway T Unit (NBA Jam, Mortal Kombat II), Data East Caveman Ninja and Simple 156, Irem Vigilante, Konami Mystic Warriors and Vendetta, Phoenix, Seibu Dead Angle. The full set: Sega Model 1 (Virtua Racing, Star Wars Arcade, Wing War), Namco (incl. System 2, Pole Position), Nintendo (incl. Vs. System), Midway 8080, Bally Midway MCR,
   Atari (incl. Gauntlet, System 2), Williams, Taito (incl. Operation Wolf, Operation Thunderbolt, Z System), Konami (incl. Lethal Enforcers, System GX, TMNT, The Simpsons), Namco NB-1 (Point Blank), Capcom incl. CPS1/CPS2, Neo Geo, Sega
   System 1/16/18, Hang-On, Out Run, X Board, Irem (incl. M72), Data East, Tecmo, Technos, Toaplan). `mame-sets.json` is the
   authoritative list.
