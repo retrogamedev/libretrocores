@@ -595,9 +595,12 @@ archive filename).
 - **Source commit:** [`17dc553`](https://github.com/libretro/fuse-libretro/commit/17dc5532aa29448a764a922a1b99f57d5e308dde)
   (`1/1/1-234-g17dc553`, master, 2026-12-02).
 - **Source archive:**
-  [source/libfuse_libretro-v1.0.tar.gz](source/libfuse_libretro-v1.0.tar.gz)
-  (exactly the files tracked at that commit).
-- **Local patches:** none.
+  [source/libfuse_libretro-v1.1.tar.gz](source/libfuse_libretro-v1.1.tar.gz)
+  (the files tracked at that commit, with the patch below).
+- **Local patches:** one, **already applied in the source archive**, in
+  `src/libretro.c`: what a game writes to its +3 disk is saved back into the
+  `.dsk` file. Only the sectors that changed are written. Version 1.0 had no
+  patches.
 - **System ROMs:** the Sinclair and Amstrad Spectrum ROMs are compiled into
   the core from the upstream tree. Amstrad, which owns the Spectrum ROM
   copyrights, permits their distribution for use with emulators. No BIOS file
@@ -608,9 +611,11 @@ archive filename).
             NDK_PROJECT_PATH=build \
             APP_ABI=arm64-v8a \
             APP_PLATFORM=android-24 \
-            APP_LDFLAGS="-Wl,-z,max-page-size=16384"
+            APP_LDFLAGS="-Wl,-z,max-page-size=16384" \
+            GIT_VERSION='" 17dc553"'
   ```
-  (ndk-build strips for release automatically. Output `libretro.so` is renamed
+  (`GIT_VERSION` is needed outside a git clone, where the build cannot look it up;
+  the 1.0 archive needs it too. ndk-build strips for release automatically. Output `libretro.so` is renamed
   to `libfuse_libretro.so`. `build/jni/Android.mk` copies
   `src/config_fuse.h` and `src/config_libspectrum.h` into place at parse time.
   NDK r27 was used.)
