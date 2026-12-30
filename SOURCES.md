@@ -656,6 +656,59 @@ archive filename).
   ```
   (Output is renamed to `libppsspp_libretro.so` and gzipped with `gzip -9 -n`.)
 
+## Dolphin (GameCube): `libdolphin_libretro.so`
+
+- **Upstream:** https://github.com/libretro/dolphin (the libretro version of
+  https://github.com/dolphin-emu/dolphin).
+- **License:** Dolphin is under the GNU General Public License version 2 or later.
+  The binary includes mbed TLS (Apache License 2.0), so as a whole it is
+  distributed under version 3. See [LICENSE-dolphin.txt](LICENSE-dolphin.txt).
+  The bundled libraries carry their own licenses in `Externals/`.
+- **Source commit:** [`cbca99b`](https://github.com/libretro/dolphin/commit/cbca99b2b5de202bb1d6a969eccb8bfd5ed9105b)
+- **Source archive:**
+  [source/libdolphin_libretro-v1.0.tar.gz](source/libdolphin_libretro-v1.0.tar.gz),
+  submodules included. Left out, as the core does not build from them: the
+  Android app (`Source/Android/app`), `Data/Sys/Wii`, the libraries in
+  `Externals/` that only other platforms or options use, and the tests, examples
+  and sample models of glslang, curl, SFML, tinygltf, zstd and xxHash.
+- **GameCube only:** this build plays GameCube discs and nothing else. The Wii
+  keys in the upstream source are removed (zeroed), in the binary and in the
+  source archive.
+- **Local patches**, **already applied in the source archive** and marked
+  `[RGDVR]`:
+  - `IOSC.cpp`, `WiiSave.cpp`: the Wii keys removed.
+  - `DolphinLibretro/Boot.cpp`: any disc that is not a GameCube disc is refused.
+    Disc changes in multi-disc games are automatic, and the disc in the drive is
+    added to save states. Dolphin's disc reader is exported for the app's
+    achievements.
+  - `Core.cpp`: a callback at the end of each video field, also for achievements.
+  - `DVDInterface.cpp`, `DVDInterface.h`: which disc of a playlist is in the
+    drive, for the save states.
+  - `DolphinLibretro/Main.cpp`, `Video.cpp`: the real frame rate is reported from
+    the first frame, and the real picture size as the maximum. OpenGL bindings
+    the frontend changes between two frames are put back.
+  - `GFZ.ini`, `GLM.ini` (data files): F-Zero GX runs on two CPU cores, Luigi's
+    Mansion on one.
+- **Data files:** `dolphin-data.zip` holds the files the core reads at run time from
+  `<system>/dolphin-emu/Sys`, from upstream's `Data/Sys`: per-game settings,
+  Dolphin's free replacements for the console's DSP programs, a shader, and two
+  fonts made from Droid Sans (Apache License 2.0, text in `GC/font-licenses.txt`).
+  No BIOS and no Nintendo firmware file is included or needed.
+- **Reproduce the build** (from the extracted source root):
+  ```
+  cmake -S . -B build \
+        -DCMAKE_TOOLCHAIN_FILE=<Android NDK toolchain.cmake> \
+        -DANDROID_ABI=arm64-v8a \
+        -DANDROID_PLATFORM=android-28 \
+        -DLIBRETRO=ON \
+        -DUSE_MGBA=OFF \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384"
+  cmake --build build -j --target dolphin_libretro
+  llvm-strip --strip-unneeded build/dolphin_libretro_android.so
+  ```
+  (Output is renamed to `libdolphin_libretro.so` and gzipped with `gzip -9 -n`.)
+
 ## Manifest schema (`manifest.json`)
 
 ```json
@@ -675,7 +728,7 @@ archive filename).
       "sizeBytes":   <integer byte count of the downloaded file>,
       "compression": "<optional: \"gzip\" when downloadUrl serves the .so gzipped; sha256/sizeBytes then describe the .gz>",
       "setListUrl":  "<optional: URL of the core's supported-set list (MAME: mame-sets.json), installed with the core>",
-      "dataUrl":     "<optional: URL of a zip of data files the core reads (PPSSPP: ppsspp-data.zip), installed with the core>",
+      "dataUrl":     "<optional: URL of a zip of data files the core reads (PPSSPP: ppsspp-data.zip, Dolphin: dolphin-data.zip), installed with the core>",
       "dataSha256":  "<lowercase hex sha256 of that zip>"
     }
   ]

@@ -25,6 +25,7 @@ archive is republished under a new `-vN.N` filename matching that version.
 | `libstella_libretro.so` | Atari 2600 | GPL v2 | [stella-emu/stella](https://github.com/stella-emu/stella) |
 | `libfuse_libretro.so` | ZX Spectrum | GPL v3 | [libretro/fuse-libretro](https://github.com/libretro/fuse-libretro) |
 | `libppsspp_libretro.so` (gzipped as `.so.gz`) | PlayStation Portable (PSP) | GPL v2 or later | [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) |
+| `libdolphin_libretro.so` (gzipped as `.so.gz`) | Nintendo GameCube | GPL v3 (Dolphin itself: v2 or later) | [libretro/dolphin](https://github.com/libretro/dolphin) |
 | `libmame_libretro.so` (Release asset, see below) | Arcade (curated MAME driver set) | GPL v2 + BSD-3 | [libretro/mame](https://github.com/libretro/mame) |
 
 All binaries are built for Android **arm64-v8a** (Meta Quest 3 / 3S / Pro). They
@@ -40,12 +41,13 @@ are not portable to other platforms.
   `LICENSE-gearsystem.txt`, `LICENSE-bsnes.txt`, `LICENSE-mupen64.txt`,
   `LICENSE-pcsx.txt`, `LICENSE-ares.txt`, `LICENSE-flycast.txt`,
   `LICENSE-stella.txt`, `LICENSE-mame.txt`, `LICENSE-fuse.txt`,
-  `LICENSE-ppsspp.txt`: full license text for each core.
+  `LICENSE-ppsspp.txt`, `LICENSE-dolphin.txt`: full license text for each core.
 - `LICENSE-rcheevos.txt`, `LICENSE-libchdr.txt`, `LICENSE-opus.txt`,
   `LICENSE-zstd.txt`: license texts of the libraries built into the app itself
   (not into these cores).
 - `ppsspp-data.zip`: the data files the PPSSPP core reads (per-game fixes and
   fonts), with the font licenses inside.
+- `dolphin-data.zip`: the same for the Dolphin core.
 - `source/lib*_libretro-vN.N.tar.gz` — complete corresponding source for
   each binary at the commit it was built from. Where a core carries the
   project's build-time patches, they are pre-applied so the tarball is a

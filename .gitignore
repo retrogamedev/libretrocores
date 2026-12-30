@@ -7,5 +7,7 @@ mame-sets.json
 mame-plugins.zip
 # PPSSPP: shipped as the .gz, the raw .so stays local
 libppsspp_libretro.so
+# Dolphin: the same
+libdolphin_libretro.so
 # Staging area for Release assets (make mame + packaging write here)
 releases/

@@ -164,6 +164,21 @@
       "licenseUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/LICENSE-ppsspp.txt",
       "sha256": "7a4674f63ccc60a52c58e490e0ed626637fb8f23078510503b7ecf5d2b4f6c5b",
       "sizeBytes": 8350386
+    },
+    {
+      "id": "dolphin",
+      "displayName": "Dolphin",
+      "system": "gc",
+      "fileName": "libdolphin_libretro.so",
+      "version": "1.0",
+      "downloadUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/libdolphin_libretro.so.gz",
+      "compression": "gzip",
+      "dataUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/dolphin-data.zip",
+      "dataSha256": "23071c024496bee0d7237e2f7765da5af3ed0ffff4933020be05e8569962373c",
+      "sourceUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/source/libdolphin_libretro-v1.0.tar.gz",
+      "licenseUrl": "https://raw.githubusercontent.com/retrogamedev/libretrocores/main/LICENSE-dolphin.txt",
+      "sha256": "32e62dc88a813b2a6ff461924fda28a0c1093c905157a1f2579bb12490d751c3",
+      "sizeBytes": 4561209
     }
   ]
 }
