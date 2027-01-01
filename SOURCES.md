@@ -495,7 +495,7 @@ archive filename).
 - **Distribution:** this core is NOT stored in the repository. The binary is
   60 MB and would bloat git history on every rebuild, so the binary (gzipped),
   the supported-set list and the source archive are attached to the GitHub
-  Release tagged `mame-v1.4` (v1.0 to v1.3 were earlier releases);
+  Release tagged `mame-v1.5` (v1.0 to v1.4 were earlier releases);
   `manifest.json` points at those assets.
   - `libmame_libretro.so.gz` — the core, gzip-compressed. The manifest entry
     carries `"compression": "gzip"`; its `sha256` / `sizeBytes` describe the
@@ -521,6 +521,12 @@ archive filename).
     uses (the app names missing ones when a game will not start); it
     replaces the format 5 asset on `mame-v1.2`, same core, every other field
     unchanged.
+    Format 7 (2027-01-01, `mame-v1.5`) adds `layouts` and `a`, which layout
+    each set uses: where the memory of a board is found in MAME, in the order
+    RetroAchievements numbers it. Generated from
+    `LibretroCores/tools/mame-memory-layouts.txt`. `revision` goes up when a
+    layout is corrected for the same core, together with `setListRevision` in
+    `manifest.json`. Every other field is unchanged from v1.4.
   - `mame-plugins.zip`: MAME's own Lua plugin files, taken unmodified from
     the `plugins/` directory of the same source tree: the `hiscore` plugin
     (`init.lua`, `plugin.json`, `sort_hiscore.lua` and `hiscore.dat`), the
@@ -533,11 +539,11 @@ archive filename).
     CC0; `json/init.lua` MIT (its `LICENSE` is included in the zip);
     `boot.lua` BSD-3-Clause; `hiscore.dat` carries no licence header and is
     distributed here exactly as it is in the MAME repository.
-  - `libmame_libretro-v1.4.tar.gz`: complete corresponding source, with the
+  - `libmame_libretro-v1.5.tar.gz`: complete corresponding source, with the
     local patches below applied.
-- **Source archive:** `libmame_libretro-v1.4.tar.gz` on the `mame-v1.4`
+- **Source archive:** `libmame_libretro-v1.5.tar.gz` on the `mame-v1.5`
   Release (every file tracked at the commit above, with the patches below
-  applied; ~215 MB). The v1.3 archive carries the first four patches, the v1.2 archive carries the first two patches, v1.1
+  applied; ~215 MB). The v1.4 archive carries the first five patches, the v1.3 archive the first four, the v1.2 archive carries the first two patches, v1.1
   the first only, v1.0 none.
 - **Local patches:** applied at build time by
   `LibretroCores/tools/mame-patch.sh` in the app repo and present in the
@@ -566,6 +572,14 @@ archive filename).
     and Coin 3 follow the Coin Chute switch, as Moonwalker's do in the same
     file. Only the "Individual" layout was wired, so with the default
     "Common" setting Coin 1 did nothing. (v1.4)
+  - Memory for RetroAchievements, appended to
+    `src/osd/libretro/libretro-internal/libretro.cpp`: three extra exports,
+    `retro_rgdvr_memory_layout`, `retro_rgdvr_memory_update` and
+    `retro_rgdvr_memory_read`. The app passes a layout from `mame-sets.json`
+    and reads the running game's memory through it. Read only: no game runs
+    differently. In `src/mame/bally/mcr_v.cpp` the Tapper and Timber palette
+    RAM, which the game cannot read back, is stored as one 16-bit number per
+    color. (v1.5)
 - **Curated driver set.** Not a full arcade build: the binary contains only
   the drivers listed in `MAME_DRIVERS` in `LibretroCores/Makefile` (68 driver
   source files from v1.3; v1.2 had 58, v1.1 57, v1.0 43. v1.3 added IGS PGM, Taito F3, Midway T Unit (NBA Jam, Mortal Kombat II), Data East Caveman Ninja and Simple 156, Irem Vigilante, Konami Mystic Warriors and Vendetta, Phoenix, Seibu Dead Angle. The full set: Sega Model 1 (Virtua Racing, Star Wars Arcade, Wing War), Namco (incl. System 2, Pole Position), Nintendo (incl. Vs. System), Midway 8080, Bally Midway MCR,
